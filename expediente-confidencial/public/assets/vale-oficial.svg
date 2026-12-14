@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160">
+  <rect width="360" height="160" fill="#efe6d0"/>
+  <rect x="10" y="10" width="340" height="140" fill="none" stroke="#3a4a35" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="70" cy="80" r="36" fill="#3a4a35"/>
+  <polygon points="70,56 77,73 95,73 80,84 86,101 70,90 54,101 60,84 45,73 63,73" fill="#efe6d0"/>
+  <text x="125" y="64" font-family="Courier New, monospace" font-size="15" font-weight="bold" fill="#1a1b18">COMITÉ DE ASUNTOS INTERNOS</text>
+  <text x="125" y="88" font-family="Courier New, monospace" font-size="12" fill="#8b1e1e" font-weight="bold">VALE OFICIAL AUTORIZADO</text>
+  <text x="125" y="112" font-family="Courier New, monospace" font-size="10" fill="#3f423b">Canjeable previa presentación del código</text>
+</svg>

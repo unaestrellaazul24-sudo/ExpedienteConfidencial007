@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>EXPEDIENTE CONFIDENCIAL // Archivo Clasificado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Contenedor flotante de notificaciones (aportaciones y desbloqueos) -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Marco principal limitado a 680px -->
+  <div class="desk-wrapper">
+    <main class="dossier-shell" id="app-root">
+      <!-- Encabezado superior de archivo policial -->
+      <header class="archive-topbar">
+        <div class="archive-serial">ARCHIVO CENTRAL // EXP-2026-CL</div>
+        <div class="archive-controls" id="session-controls" hidden>
+          <span class="role-badge" id="role-badge">AGENTE AUTORIZADO</span>
+          <button type="button" class="btn-mini" id="btn-logout">CERRAR CARPETA</button>
+        </div>
+      </header>
+
+      <!-- =============================================================== -->
+      <!-- PANTALLA PRIVADA INICIAL (MÓDULO 1: ACCESO SECRETO SIN SESIÓN)  -->
+      <!-- =============================================================== -->
+      <section id="gate-view" class="folder-cover gate-folder">
+        <div class="folder-tab-header">
+          <span>MÓDULO 01 // CONTROL DE SEGURIDAD</span>
+          <span class="stamp stamp-red">ACCESO RESTRINGIDO</span>
+        </div>
+
+        <div class="paper-sheet aged-paper">
+          <div class="paperclip" aria-hidden="true"></div>
+          <div class="gate-lock-icon" aria-hidden="true">🔒</div>
+          <h1 class="main-title">EXPEDIENTE CONFIDENCIAL</h1>
+          <p class="subtitle-code">ARCHIVO CLASIFICADO — VERIFICACIÓN OBLIGATORIA</p>
+
+          <div class="classified-notice">
+            Este expediente contiene información reservada bajo custodia del Comité de Asuntos Internos.
+            Introduce la contraseña privada asignada para abrir la carpeta principal.
+          </div>
+
+          <form id="login-form" class="login-form" autocomplete="off">
+            <div class="login-mode-switch" role="tablist" aria-label="Tipo de acceso">
+              <button
+                type="button"
+                class="mode-btn active"
+                data-login-role="agent"
+                id="tab-login-agent"
+              >
+                ACCESO AGENTE
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                data-login-role="admin"
+                id="tab-login-admin"
+              >
+                COMITÉ (ADMIN)
+              </button>
+            </div>
+
+            <label for="login-password" class="field-label" id="login-label">
+              CONTRASEÑA SECRETA DEL SUJETO:
+            </label>
+            <input
+              type="password"
+              id="login-password"
+              class="typewriter-input"
+              placeholder="Introduce el código confidencial..."
+              required
+            />
+
+            <p id="login-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn-dossier btn-military" id="login-submit">
+              VERIFICAR CREDENCIALES Y ABRIR EXPEDIENTE
+            </button>
+          </form>
+
+          <p class="gate-footnote">
+            Sesión protegida mediante autenticación en servidor. Ningún contenido clasificado se
+            descarga sin autorización previa.
+          </p>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- EXPEDIENTE PRINCIPAL (SOLO RENDERIZADO TRAS AUTENTICACIÓN REAL) -->
+      <!-- =============================================================== -->
+      <div id="dossier-workspace" hidden>
+        <!-- Barra de progreso general de la investigación -->
+        <section class="progress-banner" aria-label="Progreso de la investigación">
+          <div class="progress-top">
+            <div>
+              <span class="progress-label">ESTADO GENERAL DEL EXPEDIENTE:</span>
+              <span id="overall-status-badge" class="status-pill status-investigacion">EN INVESTIGACIÓN</span>
+            </div>
+            <span id="progress-counter" class="progress-numbers">0 / 0 FASES</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <!-- Pestañas de carpetas / módulos -->
+        <nav class="folder-tabs" id="folder-tabs" aria-label="Módulos del expediente">
+          <button type="button" class="folder-tab active" data-tab="portada">
+            <span class="tab-code">CARPETA 0</span>
+            <span class="tab-name">Portada y Pizarra</span>
+          </button>
+          <button type="button" class="folder-tab" data-tab="misiones">
+            <span class="tab-code">MÓDULO 2</span>
+            <span class="tab-name">Misiones</span>
+          </button>
+          <button type="button" class="folder-tab" data-tab="recompensas" id="tab-btn-recompensas">
+            <span class="tab-code">MÓDULO 3</span>
+            <span class="tab-name">Recompensas</span>
+          </button>
+          <button type="button" class="folder-tab" data-tab="archivo" id="tab-btn-archivo">
+            <span class="tab-code">MÓDULO 4</span>
+            <span class="tab-name">Archivo Confidencial</span>
+          </button>
+          <button type="button" class="folder-tab" data-tab="acceso">
+            <span class="tab-code">MÓDULO 1</span>
+            <span class="tab-name">Acceso Secreto</span>
+          </button>
+          <button type="button" class="folder-tab tab-admin" data-tab="admin" id="tab-btn-admin" hidden>
+            <span class="tab-code">MÓDULO 5</span>
+            <span class="tab-name">Administración</span>
+          </button>
+        </nav>
+
+        <!-- ============================================================= -->
+        <!-- VISTA 0: PORTADA + PIZARRA DE INVESTIGACIÓN + TESTIGOS        -->
+        <!-- ============================================================= -->
+        <section id="view-portada" class="dossier-view active-folder">
+          <!-- 3. PORTADA DEL EXPEDIENTE -->
+          <article class="paper-sheet aged-paper cover-document">
+            <div class="stamp stamp-red stamp-corner">CONFIDENCIAL</div>
+            <div class="paperclip" aria-hidden="true"></div>
+
+            <div class="cover-header">
+              <div class="case-id">OPERACIÓN ESPECIAL // CLASIFICACIÓN ALFA</div>
+              <h1 class="main-title">EXPEDIENTE CONFIDENCIAL</h1>
+            </div>
+
+            <!-- Fotografía principal Polaroid -->
+            <figure class="polaroid-wrap">
+              <span class="tape tape-top" aria-hidden="true"></span>
+              <div class="polaroid-frame">
+                <div class="polaroid-image-box" id="profile-photo-box">
+                  <img
+                    id="profile-photo-img"
+                    src=""
+                    alt="Fotografía del sujeto seleccionado"
+                    hidden
+                  />
+                  <div id="profile-photo-fallback" class="photo-fallback">
+                    <span class="fallback-mark">[ SIN REGISTRO FOTOGRÁFICO ]</span>
+                    <p>FOTOGRAFÍA DEL SUJETO PENDIENTE DE INCORPORACIÓN</p>
+                  </div>
+                </div>
+                <figcaption class="polaroid-caption">
+                  Sujeto seleccionado: Su misión, si decide aceptarla, será descubrir qué le espera
+                </figcaption>
+              </div>
+              <span class="handwritten-note polaroid-margin-note">
+                ¡Objetivo confirmado! ↑
+              </span>
+            </figure>
+
+            <!-- Texto introductorio oficial -->
+            <div class="intel-report">
+              <h2 class="report-heading">INFORME DE INTELIGENCIA // EXPEDIENTE CLASIFICADO</h2>
+              <p>
+                Durante los últimos meses, un equipo de operaciones ha trabajado discretamente en la
+                preparación de una sorpresa destinada exclusivamente al sujeto seleccionado.
+              </p>
+              <p>
+                Se han recopilado datos, diseñado pruebas y organizado una serie de pistas cuyo propósito
+                se mantiene bajo estricta confidencialidad.
+              </p>
+              <p><strong>Ha llegado el momento de iniciar la operación.</strong></p>
+              <p>
+                El sujeto deberá demostrar su capacidad de observación, memoria y deducción para avanzar
+                por las distintas fases de la investigación. Cada pista le acercará un poco más al
+                objetivo final.
+              </p>
+              <p>
+                No se garantiza que el proceso sea sencillo. Tampoco que todas las pruebas sean de su
+                agrado.
+              </p>
+              <p>
+                Su misión: seguir las pistas, superar los desafíos y descubrir qué se esconde detrás de
+                este expediente.
+              </p>
+              <p>La recompensa está preparada. El acceso, sin embargo, hay que ganárselo.</p>
+              <p class="report-closing-line">
+                BUENA SUERTE, AGENTE. LA OPERACIÓN COMIENZA AHORA.
+              </p>
+            </div>
+
+            <div class="cover-cta-row">
+              <button type="button" class="btn-dossier btn-military" data-jump-tab="misiones">
+                ABRIR MÓDULO DE MISIONES →
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. PIZARRA DE INVESTIGACIÓN -->
+          <section class="corkboard-section" aria-labelledby="board-heading">
+            <div class="board-header-bar">
+              <div>
+                <h2 id="board-heading" class="board-title">PIZARRA DE INVESTIGACIÓN</h2>
+                <p class="board-objective">
+                  Objetivo: Encontrar las pistas suficientes para resolver el caso.
+                </p>
+              </div>
+              <span class="stamp stamp-military">EN ANÁLISIS</span>
+            </div>
+
+            <div class="postit-note">
+              <strong>NOTA DE CAMPO:</strong> Todas las fotografías corresponden a fragmentos aislados de un mismo escenario. Relaciona los detalles y revisa las anotaciones.
+            </div>
+
+            <!-- Tablero con hilos rojos SVG + tarjetas de evidencia -->
+            <div class="corkboard-canvas" id="corkboard-canvas">
+              <svg id="board-connections-svg" class="board-lines-svg" aria-hidden="true"></svg>
+              <div id="board-grid" class="board-grid"></div>
+            </div>
+
+            <!-- Sistema de recaudación ficticia -->
+            <div class="fundraising-panel">
+              <div class="fundraising-header">
+                <span class="fundraising-tag">FONDO OPERATIVO SIMBÓLICO</span>
+                <span class="fundraising-amounts">
+                  <strong id="fundraising-current">0 €</strong> / <span id="fundraising-goal">500 €</span>
+                </span>
+              </div>
+              <div class="progress-track fundraising-track">
+                <div id="fundraising-fill" class="progress-fill fundraising-fill" style="width: 0%"></div>
+              </div>
+              <p class="fundraising-sub">
+                Aportaciones simbólicas en curso para financiar la resolución del expediente.
+              </p>
+
+              <button type="button" id="btn-donate" class="btn-donate-green">
+                DONAR AHORA PARA LA INVESTIGACIÓN
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. ÚLTIMAS ANOTACIONES // DECLARACIONES DE TESTIGOS -->
+          <section class="paper-sheet aged-paper witnesses-section" aria-labelledby="witnesses-heading">
+            <div class="section-banner">
+              <h2 id="witnesses-heading" class="section-title">
+                ÚLTIMAS ANOTACIONES // DECLARACIONES DE TESTIGOS
+              </h2>
+              <span class="stamp stamp-red">CLASIFICADO</span>
+            </div>
+            <p class="section-intro">
+              Testimonios recogidos de forma reservada en las inmediaciones de la zona investigada.
+            </p>
+            <div id="witnesses-list" class="witnesses-list"></div>
+          </section>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- MÓDULO 1: ACCESO SECRETO (VISTA DENTRO DE SESIÓN)             -->
+        <!-- ============================================================= -->
+        <section id="view-acceso" class="dossier-view" hidden>
+          <article class="paper-sheet aged-paper">
+            <div class="stamp stamp-military stamp-corner">DESBLOQUEADO</div>
+            <h2 class="section-title">MÓDULO 1 // ACCESO SECRETO</h2>
+            <p>
+              Credenciales verificadas por el servidor. Tu sesión permanece activa de forma segura
+              mediante cookie cifrada para conservar todo el progreso al cerrar y volver a abrir el
+              expediente.
+            </p>
+            <div class="clearance-box" id="clearance-summary"></div>
+
+            <div class="admin-switch-box" id="agent-to-admin-box">
+              <h3>ACCESO DEL COMITÉ DE ASUNTOS INTERNOS</h3>
+              <p>
+                Si eres el administrador del expediente y deseas gestionar misiones, fotos, testigos o
+                recompensas, introduce la clave maestra de administración:
+              </p>
+              <form id="elevate-admin-form" class="inline-form">
+                <input
+                  type="password"
+                  id="elevate-admin-password"
+                  class="typewriter-input"
+                  placeholder="Contraseña de administración..."
+                  required
+                />
+                <button type="submit" class="btn-dossier">DESBLOQUEAR MÓDULO 5</button>
+              </form>
+              <p id="elevate-admin-error" class="form-error" hidden></p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- MÓDULO 2: MISIONES                                            -->
+        <!-- ============================================================= -->
+        <section id="view-misiones" class="dossier-view" hidden>
+          <article class="paper-sheet aged-paper">
+            <div class="section-banner">
+              <h2 class="section-title">MÓDULO 2 // MISIONES Y PRUEBAS</h2>
+              <span class="stamp stamp-red" id="missions-module-stamp">EN INVESTIGACIÓN</span>
+            </div>
+            <p class="section-intro">
+              Supera cada desafío para actualizar el estado del expediente y desbloquear nuevas fases,
+              vales regalo y documentos clasificados.
+            </p>
+            <div id="missions-list" class="missions-list"></div>
+          </article>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- MÓDULO 3: RECOMPENSAS                                         -->
+        <!-- ============================================================= -->
+        <section id="view-recompensas" class="dossier-view" hidden>
+          <article class="paper-sheet aged-paper">
+            <div class="section-banner">
+              <h2 class="section-title">MÓDULO 3 // RECOMPENSAS Y VALES</h2>
+              <span class="stamp stamp-red" id="rewards-module-stamp">ACCESO RESTRINGIDO</span>
+            </div>
+            <div id="rewards-container"></div>
+          </article>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- MÓDULO 4: ARCHIVO CONFIDENCIAL                                -->
+        <!-- ============================================================= -->
+        <section id="view-archivo" class="dossier-view" hidden>
+          <article class="paper-sheet aged-paper">
+            <div class="section-banner">
+              <h2 class="section-title">MÓDULO 4 // ARCHIVO CONFIDENCIAL</h2>
+              <span class="stamp stamp-red" id="archive-module-stamp">ACCESO RESTRINGIDO</span>
+            </div>
+            <div id="archive-container"></div>
+          </article>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- MÓDULO 5: PANEL DE ADMINISTRACIÓN (EXCLUSIVO ADMIN)           -->
+        <!-- ============================================================= -->
+        <section id="view-admin" class="dossier-view" hidden>
+          <article class="paper-sheet aged-paper admin-sheet">
+            <div class="section-banner">
+              <h2 class="section-title">MÓDULO 5 // PANEL DE ADMINISTRACIÓN</h2>
+              <span class="stamp stamp-military">COMITÉ INTERNO</span>
+            </div>
+            <p class="section-intro">
+              Gestión completa del expediente sin tocar código. Todos los cambios se guardan en el
+              servidor y se aplican de inmediato.
+            </p>
+
+            <div class="admin-subtabs" role="tablist">
+              <button type="button" class="admin-subtab active" data-admin-pane="progreso">Progreso</button>
+              <button type="button" class="admin-subtab" data-admin-pane="misiones">Misiones</button>
+              <button type="button" class="admin-subtab" data-admin-pane="pizarra">Pizarra y Foto</button>
+              <button type="button" class="admin-subtab" data-admin-pane="testigos">Testigos</button>
+              <button type="button" class="admin-subtab" data-admin-pane="recompensas">Recompensas</button>
+              <button type="button" class="admin-subtab" data-admin-pane="archivo">Archivo y Cierre</button>
+            </div>
+
+            <div id="admin-pane-content" class="admin-pane-content"></div>
+          </article>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- 8. FOOTER Y CIERRE OFICIAL                                    -->
+        <!-- ============================================================= -->
+        <section id="closing-section" class="paper-sheet aged-paper closing-document">
+          <div id="closing-content"></div>
+        </section>
+
+        <footer class="official-footer">
+          <p class="footer-verified">Campaña verificada por el Comité de Asuntos Internos de la Policia De Mi Casa</p>
+          <p class="footer-meta">
+            EXPEDIENTE CONFIDENCIAL // SISTEMA DE ARCHIVO POLICIAL PRIVADO
+          </p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de donación simbólica -->
+  <div id="donate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card paper-sheet aged-paper">
+      <div class="stamp stamp-red">AVISO OFICIAL</div>
+      <h3 id="modal-title" class="modal-heading">RECAUDACIÓN OPERATIVA</h3>
+      <div class="modal-message">
+        <p><strong>"BIZUM NO DISPONIBLE".</strong> El sujeto investigador no puede aportar beneficios para la causa</p>
+        <p>Por favor, entrégale el dinero en mano en calle Ol**s de E*g**va.</p>
+        <p>El Comité de Asuntos Internos agradece su colaboración.</p>
+      </div>
+      <p class="modal-bonus">+5 € añadidos simbólicamente al fondo de investigación.</p>
+      <button type="button" id="btn-close-modal" class="btn-dossier btn-military">
+        ENTENDIDO // CERRAR AVISO
+      </button>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

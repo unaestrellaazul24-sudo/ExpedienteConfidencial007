@@ -1,0 +1,225 @@
+{
+  "config": {
+    "fundraisingGoal": 290000,
+    "fundraisingCurrent": 170,
+    "unlockMode": "sequential",
+    "rewardsUnlockMode": "all",
+    "rewardsModuleMinSolved": 5,
+    "archiveModuleMinSolved": 2,
+    "finalReward": {
+      "title": "DESTINO REVELADO // OPERACIÓN ENTORNO NATURAL",
+      "imageUrl": "/assets/recompensa-final.jpg",
+      "description": "Has conectado todos los fragmentos de la pizarra de investigación y superado cada prueba del expediente. El escenario secreto de la operación es el Parque de la Naturaleza de Cabárceno.",
+      "clue": "PISTA PARA RECIBIR LA RECOMPENSA: Presenta este expediente verificado al Comité de Asuntos Internos de la Policia De Mi Casa para recoger el sobre sellado con tu regalo.",
+      "conditions": "Válido tras resolver todas las pruebas de investigación. Uso personal.",
+      "manualStatus": "auto"
+    },
+    "finalDedication": "Gracias por seguir cada pista, superar cada prueba y formar parte de esta operación secreta. Lo mejor del expediente empieza fuera de esta pantalla.",
+    "closingMessage": "Enhorabuena, Agente. Has completado todas las fases de la investigación con éxito. El expediente queda oficialmente cerrado."
+  },
+  "boardItems": [
+    {
+      "id": "ev-1",
+      "title": "Formación rocosa rojiza",
+      "caption": "Sector Norte // Terreno kárstico y muro de piedra",
+      "annotation": "Terreno antiguo de extracción mineral. ¿Dónde está?",
+      "imageUrl": "/assets/evidencia-01.jpg",
+      "refCode": "IMG-01A",
+      "rotation": -2.2,
+      "connectedTo": [
+        "ev-2",
+        "ev-3"
+      ]
+    },
+    {
+      "id": "ev-2",
+      "title": "Avistamiento junto al agua",
+      "caption": "Vaguada rodeada de peñas oscuras",
+      "annotation": "Atención a las siluetas junto a la charca.",
+      "imageUrl": "/assets/evidencia-02.jpg",
+      "refCode": "IMG-02B",
+      "rotation": 1.8,
+      "connectedTo": [
+        "ev-4"
+      ]
+    },
+    {
+      "id": "ev-3",
+      "title": "Pradera de tierra arcillosa",
+      "caption": "Gran extensión abierta con manchas rojizas",
+      "annotation": "Manada detectada en el centro del claro.",
+      "imageUrl": "/assets/evidencia-03.jpg",
+      "refCode": "IMG-03C",
+      "rotation": -1.4,
+      "connectedTo": [
+        "ev-5"
+      ]
+    },
+    {
+      "id": "ev-4",
+      "title": "Perfil en zona elevada",
+      "caption": "Ejemplar de gran altura observado entre copas",
+      "annotation": "No es fauna autóctona de la zona...",
+      "imageUrl": "/assets/evidencia-04.jpg",
+      "refCode": "IMG-04D",
+      "rotation": 2.5,
+      "connectedTo": [
+        "ev-6"
+      ]
+    },
+    {
+      "id": "ev-5",
+      "title": "Rastro en la hierba alta",
+      "caption": "Depredador rayado en patrulla silenciosa",
+      "annotation": "Coincide con el recinto oriental.",
+      "imageUrl": "/assets/evidencia-05.jpg",
+      "refCode": "IMG-05E",
+      "rotation": -1.9,
+      "connectedTo": [
+        "ev-6"
+      ]
+    },
+    {
+      "id": "ev-6",
+      "title": "Vigilante entre rocas",
+      "caption": "Felino de orejas puntiagudas en lo alto del peñasco",
+      "annotation": "Identifica esta especie para avanzar.",
+      "imageUrl": "/assets/evidencia-06.jpg",
+      "refCode": "IMG-06F",
+      "rotation": 1.3,
+      "connectedTo": []
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "wit-1",
+      "statementNumber": "DECL-001/NPC",
+      "dateLabel": "14/10/2026",
+      "age": 16,
+      "statement": "Vi a un tipo camuflado guardar varias fotografías de piedras, arena y animales salvajes en un sobre. Como si escondiera un mapa del tesoro. Dijo que era un mega recinto del norte, pero tapaba los carteles como si el FBI le fuese a quitar la merienda. ¡Tanto misterio para dos cabras y cuatro piedras!"
+    },
+    {
+      "id": "wit-2",
+      "statementNumber": "DECL-002/la Pija",
+      "dateLabel": "19/10/2026",
+      "age": 27,
+      "statement": "Puedo confirmar que llevaba una carpeta con el sello rojo de CONFIDENCIAL y mencionó la calle Olmos de Esgueva como punto de entrega en mano antes de desaparecer."
+    },
+    {
+      "id": "wit-3",
+      "statementNumber": "DECL-003/La Charo",
+      "dateLabel": "24/10/2026",
+      "age": 47,
+      "statement": "Escuché a dos compinches cuchichear de una antigua mina a cielo abierto en Cantabria que ahora es una especie de zoo al aire libre para gente que le gustan los bichos. Juraría que comentaron algo como: \"si pasamos las 4 fases hay un premio gordo\"... vamos que parecía que hablaban de un videojuego. Solo les falta el mapa pirata"
+    }
+  ],
+  "missions": [
+    {
+      "id": "mis-1",
+      "order": 1,
+      "type": "investigacion",
+      "title": "FASE 01 // EL PUNTO DE ENTREGA",
+      "prompt": "Según los avisos del Comité de Asuntos Internos y las declaraciones de los testigos, ¿en qué calle debe entregarse en mano la aportación para la causa? (Escribe el nombre completo de la calle).",
+      "hint": "Revisa el texto parcialmente censurado del botón de donación y la declaración DECL-002/26.",
+      "imageUrl": "",
+      "correctAnswer": "olmos de esgueva|calle olmos de esgueva"
+    },
+    {
+      "id": "mis-2",
+      "order": 2,
+      "type": "foto",
+      "title": "FASE 02 // RECONOCIMIENTO FOTOGRÁFICO",
+      "prompt": "Observa la fotografía IMG-06F extraída de la pizarra de investigación. ¿Qué animal aparece vigilando entre las rocas?",
+      "hint": "Es un felino de tamaño medio con característicos pinceles negros en las orejas.",
+      "imageUrl": "/api/media/evidencia-1797195463236-65547d6c.jpg?v=1797195463238",
+      "correctAnswer": "lince|un lince|lince boreal|lince europeo|lince iberico"
+    },
+    {
+      "id": "mis-3",
+      "order": 3,
+      "type": "memoria",
+      "title": "FASE 03 // OBSERVACIÓN DEL INTRUSO",
+      "prompt": "Vuelve a fijarte en la pradera de tierra arcillosa (evidencia IMG-03C) en la Pizarra de Investigación: ¿qué animal no está dentro de su hábitat natural?",
+      "hint": "Puedes ampliar mentalmente la zona inferior central de la fotografía IMG-03C.",
+      "imageUrl": "/api/media/evidencia-1797195066322-cb0c752f.jpg?v=1797195066324",
+      "correctAnswer": "Elmo"
+    },
+    {
+      "id": "mis-c3a9795e",
+      "order": 4,
+      "type": "reto",
+      "title": "FASE 04 // Distancia",
+      "prompt": "Javi y MJ planean hacer un viaje por carretera de 241 kilómetros para visitar animales. Su coche tiene un consumo medio de 7,4 litros de gasolina cada 100 kilómetros. Antes de salir, pasa por la gasolinera y llena el depósito pagando el litro de gasolina a 1,77 €.\nCuántos litros de gasolina consumirá el coche en total durante todo el trayecto?",
+      "hint": "El coche es un Opel de 5 puertas azul marino",
+      "imageUrl": "",
+      "correctAnswer": "17.834"
+    },
+    {
+      "id": "mis-4",
+      "order": 5,
+      "type": "acertijo",
+      "title": "FASE 05 // IDENTIFICACIÓN DEL ESCENARIO SECRETO",
+      "prompt": "Acertijo final de inteligencia: Uniendo las rocas kársticas rojizas, la antigua explotación minera del norte (testigo DECL-003/26) y la presencia de osos, elefantes, jirafas, tigres y linces en semilibertad... ¿qué conocido parque natural es el escenario secreto de estas fotografías?",
+      "hint": "Está situado en Cantabria, muy cerca de Santander.",
+      "imageUrl": "/assets/evidencia-01.jpg",
+      "correctAnswer": "cabárceno|parque de cabárceno|parque natural de cabárceno|parque de la naturaleza de cabarceno"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "rew-3",
+      "title": "PARQUE NATURAL DE CABÁRCENO",
+      "description": "Vale por 2 entradas al parque con fecha por concretar",
+      "conditions": "Ir acompañado de una buena compañera de aventuras... y tener coche",
+      "imageUrl": "/api/media/evidencia-1797197781959-83bca1dd.jpg?v=1797197781959",
+      "unlockAfterMissions": 1,
+      "manualStatus": "auto",
+      "forceUnlocked": false
+    }
+  ],
+  "archiveItems": [
+    {
+      "id": "arc-1",
+      "type": "pista",
+      "title": "NOTA INTERCEPTADA // NIVEL DE AUTORIZACIÓN 2",
+      "content": "Informe parcial del equipo de operaciones: todas las fotografías de la pizarra pertenecen a un mismo enclave kárstico de tierra rojiza y fauna en semilibertad.",
+      "mediaUrl": "",
+      "mediaKind": "",
+      "unlockAfterMissions": 2,
+      "forceUnlocked": false
+    },
+    {
+      "id": "arc-2",
+      "type": "documento",
+      "title": "MEMORÁNDUM RESERVADO // PREPARATIVOS",
+      "content": "Documento interno del Comité: «El sujeto seleccionado está demostrando gran capacidad deductiva. Preparar el sobre con los detalles de la visita y el vale final para el cierre de la operación».",
+      "mediaUrl": "/assets/evidencia-02.jpg",
+      "mediaKind": "image",
+      "unlockAfterMissions": 3,
+      "forceUnlocked": false
+    },
+    {
+      "id": "arc-3",
+      "type": "regalo",
+      "title": "DOSSIER FINAL // REVELACIÓN DE LA SORPRESA",
+      "content": "¡Operación completada! Has descifrado todos los niveles de seguridad. Consulta el Módulo 3 (Recompensas) para ver la imagen desbloqueada y la pista para recoger tu regalo.",
+      "mediaUrl": "",
+      "mediaKind": "",
+      "unlockAfterMissions": 4,
+      "forceUnlocked": false
+    }
+  ],
+  "progress": {
+    "solvedMissionIds": [],
+    "activeMissionId": "mis-1",
+    "attempts": 0,
+    "donationsCount": 0,
+    "history": [
+      {
+        "timestamp": "2026-12-14T00:16:32.290Z",
+        "action": "EXPEDIENTE_REINICIADO",
+        "detail": "Progreso reiniciado por el Comité de Asuntos Internos."
+      }
+    ]
+  }
+}

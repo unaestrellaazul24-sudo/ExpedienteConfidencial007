@@ -1,0 +1,19 @@
+{
+  "name": "expediente-confidencial",
+  "version": "1.0.0",
+  "description": "Plataforma web interactiva y privada de investigación policial — EXPEDIENTE CONFIDENCIAL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "expediente",
+    "investigacion",
+    "escape-room",
+    "privado"
+  ],
+  "license": "MIT"
+}
